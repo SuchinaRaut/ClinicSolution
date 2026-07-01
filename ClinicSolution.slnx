@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ClinicAPI.Data/ClinicAPI.Data.csproj" />
+  <Project Path="ClinicAPI.Models/ClinicAPI.Models.csproj" />
+  <Project Path="ClinicAPI.Services/ClinicAPI.Services.csproj" />
+  <Project Path="ClinicAPI/ClinicAPI.csproj" />
+</Solution>
