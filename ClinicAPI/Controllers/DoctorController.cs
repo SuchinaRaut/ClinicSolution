@@ -1,11 +1,14 @@
 using ClinicAPI.Models;
+using ClinicAPI.Models.DTO;
 using ClinicAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class DoctorController:ControllerBase
 {
     private readonly DoctorService service;
@@ -23,7 +26,14 @@ public class DoctorController:ControllerBase
         {
             return NotFound();
         }
-        return Ok(doctors);
+        return Ok(doctors.Select(a=>new DoctorResponseDto
+        {
+            DoctorId = a.DoctorId,
+            Name = a.Name,
+            Email = a.Email,
+            PhoneNumber = a.PhoneNumber,
+            Specialty = a.Specialty
+        }));
     }
 
     [HttpGet("{id}")]
@@ -34,18 +44,14 @@ public class DoctorController:ControllerBase
         {
             return NotFound();
         }
-        return Ok(doctor);   
-    }
-    
-    [HttpPost]
-    public IActionResult AddDoctor(Doctor doctor)
-    {
-        var result = service.AddDoctor(doctor);
-        if (result == null)
+        return Ok(new DoctorResponseDto
         {
-            return BadRequest();
-        }
-        return Ok(result);
+            DoctorId = doctor.DoctorId,
+            Name = doctor.Name,
+            Email = doctor.Email,
+            PhoneNumber = doctor.PhoneNumber,
+            Specialty = doctor.Specialty
+        });   
     }
 
     [HttpDelete("{id}")]

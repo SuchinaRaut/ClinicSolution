@@ -52,7 +52,7 @@ ClinicSolution/
 
 ## How to Run
 ```bash
-git clone https://github.com/YOURUSERNAME/ClinicAPI.git
+git clone https://github.com/SuchinaRaut/ClinicAPI.git
 cd ClinicSolution/ClinicAPI
 dotnet run
 ```

@@ -1,11 +1,14 @@
 using ClinicAPI.Models;
+using ClinicAPI.Models.DTO;
 using ClinicAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class AppointmentController:ControllerBase
 {
    private readonly AppointmentService service;
@@ -16,14 +19,31 @@ public class AppointmentController:ControllerBase
     }
 
     [HttpPost]
-    public IActionResult AddAppointment(Appointment appointment)
+    public IActionResult AddAppointment(CreateAppointmentDto appointment)
     {
-        var result = service.AddAppointment(appointment);
+        Appointment appointment1 = new()
+        {
+            AppointmentDate = appointment.AppointmentDate,
+            Note = appointment.Note,
+            DoctorId = appointment.DoctorId,
+            PatientId = appointment.PatientId
+        };
+        var result = service.AddAppointment(appointment1);
         if(result == null)
         {
             return BadRequest();
         }
-        return Ok(result);
+        return Ok(new AppointmentResponseDto
+        {
+            Id = result.Id,
+            AppointmentDate = result.AppointmentDate,
+            Status =  result.AppointmentStatus.ToString(),
+            Note =  result.Note,
+            DoctorId =  result.DoctorId,
+            DoctorName =  result.Doctor.Name,
+            PatientId =  result.PatientId,
+            PatientName =  result.Patient.Name
+        });
     }
 
     [HttpDelete("{id}")]
@@ -41,7 +61,17 @@ public class AppointmentController:ControllerBase
             {
                 return BadRequest();
             }
-        return Ok(result);
+        return Ok(new AppointmentResponseDto
+        {
+            Id = result.Id,
+            AppointmentDate = result.AppointmentDate,
+            Status =  result.AppointmentStatus.ToString(),
+            Note =  result.Note,
+            DoctorId =  result.DoctorId,
+            DoctorName =  result.Doctor.Name,
+            PatientId =  result.PatientId,
+            PatientName =  result.Patient.Name
+        });
     }
 
     [HttpGet]
@@ -52,7 +82,17 @@ public class AppointmentController:ControllerBase
         {
             return NotFound();
         }
-        return Ok(appointments);
+        return Ok(appointments.Select(a=>new AppointmentResponseDto
+        {
+            Id = a.Id,
+            AppointmentDate = a.AppointmentDate,
+            Status =  a.AppointmentStatus.ToString(),
+            Note =  a.Note,
+            DoctorId =  a.DoctorId,
+            DoctorName =  a.Doctor.Name,
+            PatientId =  a.PatientId,
+            PatientName =  a.Patient.Name
+        }));
     }
 
     [HttpGet("doctor/{doctorId}")]
@@ -63,7 +103,17 @@ public class AppointmentController:ControllerBase
         {
             return NotFound();
         }
-        return Ok(appointments);
+        return Ok(appointments.Select(a=>new AppointmentResponseDto
+        {
+            Id = a.Id,
+            AppointmentDate = a.AppointmentDate,
+            Status =  a.AppointmentStatus.ToString(),
+            Note =  a.Note,
+            DoctorId =  a.DoctorId,
+            DoctorName =  a.Doctor.Name,
+            PatientId =  a.PatientId,
+            PatientName =  a.Patient.Name
+        }));
     }
 
     [HttpGet("patient/{patientId}")]
@@ -74,7 +124,17 @@ public class AppointmentController:ControllerBase
         {
             return NotFound();
         }
-        return Ok(appointments);
+        return Ok(appointments.Select(a=>new AppointmentResponseDto
+        {
+            Id = a.Id,
+            AppointmentDate = a.AppointmentDate,
+            Status =  a.AppointmentStatus.ToString(),
+            Note =  a.Note,
+            DoctorId =  a.DoctorId,
+            DoctorName =  a.Doctor.Name,
+            PatientId =  a.PatientId,
+            PatientName =  a.Patient.Name
+        }));
     }
     
 }
